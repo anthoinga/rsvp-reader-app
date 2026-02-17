@@ -1,26 +1,747 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
+/* Material Design 3 - Android 16 Design Tokens */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Dark Theme - Material Design 3 */
+  --md-sys-color-primary: #FFB4A9;
+  --md-sys-color-on-primary: #680011;
+  --md-sys-color-primary-container: #930023;
+  --md-sys-color-on-primary-container: #FFDAD6;
+  --md-sys-color-secondary: #E7BDB6;
+  --md-sys-color-on-secondary: #442925;
+  --md-sys-color-secondary-container: #5D3F3B;
+  --md-sys-color-on-secondary-container: #FFDAD6;
+  --md-sys-color-surface: #1A1110;
+  --md-sys-color-surface-dim: #1A1110;
+  --md-sys-color-surface-bright: #423735;
+  --md-sys-color-surface-container-lowest: #140C0B;
+  --md-sys-color-surface-container-low: #231918;
+  --md-sys-color-surface-container: #271D1C;
+  --md-sys-color-surface-container-high: #322826;
+  --md-sys-color-surface-container-highest: #3D3331;
+  --md-sys-color-on-surface: #F0DEDC;
+  --md-sys-color-on-surface-variant: #D8C2BF;
+  --md-sys-color-outline: #A08C89;
+  --md-sys-color-outline-variant: #53433F;
+  --md-sys-color-error: #FFB4AB;
+  --md-sys-color-on-error: #690005;
+
+  /* Elevation Levels */
+  --md-sys-elevation-level0: none;
+  --md-sys-elevation-level1: 0px 1px 2px rgba(0, 0, 0, 0.3), 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+  --md-sys-elevation-level2: 0px 1px 2px rgba(0, 0, 0, 0.3), 0px 2px 6px 2px rgba(0, 0, 0, 0.15);
+  --md-sys-elevation-level3: 0px 4px 8px 3px rgba(0, 0, 0, 0.15), 0px 1px 3px rgba(0, 0, 0, 0.3);
+  --md-sys-elevation-level4: 0px 6px 10px 4px rgba(0, 0, 0, 0.15), 0px 2px 3px rgba(0, 0, 0, 0.3);
+  --md-sys-elevation-level5: 0px 8px 12px 6px rgba(0, 0, 0, 0.15), 0px 4px 4px rgba(0, 0, 0, 0.3);
+
+  /* Typography Scale */
+  --md-sys-typescale-display-large-size: 57px;
+  --md-sys-typescale-display-medium-size: 45px;
+  --md-sys-typescale-headline-large-size: 32px;
+  --md-sys-typescale-headline-medium-size: 28px;
+  --md-sys-typescale-headline-small-size: 24px;
+  --md-sys-typescale-title-large-size: 22px;
+  --md-sys-typescale-title-medium-size: 16px;
+  --md-sys-typescale-title-small-size: 14px;
+  --md-sys-typescale-body-large-size: 16px;
+  --md-sys-typescale-body-medium-size: 14px;
+  --md-sys-typescale-body-small-size: 12px;
+  --md-sys-typescale-label-large-size: 14px;
+  --md-sys-typescale-label-medium-size: 12px;
+  --md-sys-typescale-label-small-size: 11px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.app.light {
+  /* Light Theme - Material Design 3 */
+  --md-sys-color-primary: #BA1B1B;
+  --md-sys-color-on-primary: #FFFFFF;
+  --md-sys-color-primary-container: #FFDAD4;
+  --md-sys-color-on-primary-container: #410001;
+  --md-sys-color-secondary: #775651;
+  --md-sys-color-on-secondary: #FFFFFF;
+  --md-sys-color-secondary-container: #FFDAD4;
+  --md-sys-color-on-secondary-container: #2C1512;
+  --md-sys-color-surface: #FFF8F6;
+  --md-sys-color-surface-dim: #E4D7D5;
+  --md-sys-color-surface-bright: #FFF8F6;
+  --md-sys-color-surface-container-lowest: #FFFFFF;
+  --md-sys-color-surface-container-low: #FFF1EE;
+  --md-sys-color-surface-container: #FCEAE7;
+  --md-sys-color-surface-container-high: #F6E4E1;
+  --md-sys-color-surface-container-highest: #F0DEDC;
+  --md-sys-color-on-surface: #231918;
+  --md-sys-color-on-surface-variant: #53433F;
+  --md-sys-color-outline: #85736F;
+  --md-sys-color-outline-variant: #D8C2BF;
+  --md-sys-color-error: #BA1A1A;
+  --md-sys-color-on-error: #FFFFFF;
+
+  --md-sys-elevation-level1: 0px 1px 3px 1px rgba(0, 0, 0, 0.15), 0px 1px 2px rgba(0, 0, 0, 0.3);
+  --md-sys-elevation-level2: 0px 2px 6px 2px rgba(0, 0, 0, 0.15), 0px 1px 2px rgba(0, 0, 0, 0.3);
+  --md-sys-elevation-level3: 0px 4px 8px 3px rgba(0, 0, 0, 0.15), 0px 1px 3px rgba(0, 0, 0, 0.3);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.app {
+  min-height: 100vh;
+  background: var(--md-sys-color-surface);
+  color: var(--md-sys-color-on-surface);
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: var(--md-sys-typescale-body-large-size);
+  line-height: 1.5;
+  letter-spacing: 0.5px;
+}
+
+/* Android 16 Material Design 3 - Top App Bar */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 16px;
+  min-height: 64px;
+  background: var(--md-sys-color-surface-container);
+  box-shadow: var(--md-sys-elevation-level2);
+  z-index: 100;
+  position: relative;
+  transition: background 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Material Design 3 - Segmented Button */
+.mode-toggle {
+  display: inline-flex;
+  gap: 0;
+  background: var(--md-sys-color-surface-container-high);
+  padding: 0;
+  border-radius: 100px;
+  height: 40px;
+  border: 1px solid var(--md-sys-color-outline);
+  overflow: hidden;
+}
+
+.mode-toggle button {
+  padding: 0 24px;
+  min-width: 48px;
+  height: 40px;
+  background: transparent;
+  border: none;
+  color: var(--md-sys-color-on-surface);
+  cursor: pointer;
+  font-size: var(--md-sys-typescale-label-large-size);
+  font-weight: 500;
+  letter-spacing: 0.1px;
+  transition: all 200ms cubic-bezier(0.2, 0, 0, 1);
+  font-family: 'Roboto', sans-serif;
+  position: relative;
+  overflow: hidden;
+  border-right: 1px solid var(--md-sys-color-outline);
+}
+
+.mode-toggle button:last-child {
+  border-right: none;
+}
+
+/* State layer for hover */
+.mode-toggle button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--md-sys-color-on-surface);
+  opacity: 0;
+  transition: opacity 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.mode-toggle button:hover:not(.active)::before {
+  opacity: 0.08;
+}
+
+.mode-toggle button:active:not(.active)::before {
+  opacity: 0.12;
+}
+
+.mode-toggle button.active {
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+/* Focus visible for accessibility */
+.mode-toggle button:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+/* Material Design 3 - Icon Button */
+.settings-btn {
+  background: transparent;
+  border: none;
+  color: var(--md-sys-color-on-surface-variant);
+  cursor: pointer;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 24px;
+  min-width: 48px;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 200ms cubic-bezier(0.2, 0, 0, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+/* State layer */
+.settings-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--md-sys-color-on-surface);
+  opacity: 0;
+  border-radius: 50%;
+  transition: opacity 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.settings-btn:hover::before {
+  opacity: 0.08;
+}
+
+.settings-btn:active::before {
+  opacity: 0.12;
+}
+
+.settings-btn:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+main {
+  height: calc(100vh - 64px);
+  overflow: hidden;
+}
+
+/* RSVP READER - Material Design 3 */
+.rsvp-reader {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background: var(--md-sys-color-surface);
+}
+
+.rsvp-display {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  padding: 0 24px;
+}
+
+/* Material Design 3 - RSVP Word Display */
+.prev-word-row,
+.next-word-row {
+  height: 180px;
+  width: 100%;
+  max-width: 840px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-body-medium-size);
+  font-family: 'Roboto', sans-serif;
+  line-height: 20px;
+  letter-spacing: 0.25px;
+  text-align: center;
+  overflow: hidden;
+  padding: 0 24px;
+  opacity: 0.6;
+}
+
+.prev-word-row {
+  align-items: flex-end;
+  padding-bottom: 24px;
+}
+
+.next-word-row {
+  align-items: flex-start;
+  padding-top: 24px;
+}
+
+/* Material Design 3 - Focus Word with Display Typography */
+.focus-word-row {
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Roboto', sans-serif;
+  font-weight: 400;
+  color: var(--md-sys-color-on-surface);
+  letter-spacing: 0;
+}
+
+/* Material Design 3 - Bottom App Bar / Input Container */
+.chat-input {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  gap: 16px;
+  padding: 12px 16px;
+  background: var(--md-sys-color-surface-container-low);
+  box-shadow: var(--md-sys-elevation-level2);
+  z-index: 50;
+}
+
+/* Material Design 3 - Filled Text Field */
+.chat-input input {
+  flex: 1;
+  padding: 16px 16px;
+  background: var(--md-sys-color-surface-container-highest);
+  border: none;
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: 4px 4px 0 0;
+  color: var(--md-sys-color-on-surface);
+  font-size: var(--md-sys-typescale-body-large-size);
+  font-family: 'Roboto', sans-serif;
+  outline: none;
+  transition: all 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.chat-input input:hover {
+  background: var(--md-sys-color-surface-container-highest);
+  border-bottom-color: var(--md-sys-color-on-surface);
+}
+
+.chat-input input:focus {
+  border-bottom: 2px solid var(--md-sys-color-primary);
+  padding-bottom: 15px;
+}
+
+.chat-input input::placeholder {
+  color: var(--md-sys-color-on-surface-variant);
+  opacity: 0.6;
+}
+
+/* Material Design 3 - Filled Button (Primary Action) */
+.chat-input button {
+  padding: 0 24px;
+  min-height: 48px;
+  background: var(--md-sys-color-primary);
+  border: none;
+  border-radius: 100px;
+  color: var(--md-sys-color-on-primary);
+  font-weight: 500;
+  font-size: var(--md-sys-typescale-label-large-size);
+  letter-spacing: 0.1px;
+  cursor: pointer;
+  box-shadow: var(--md-sys-elevation-level1);
+  transition: all 200ms cubic-bezier(0.2, 0, 0, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+/* State layer for button */
+.chat-input button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--md-sys-color-on-primary);
+  opacity: 0;
+  transition: opacity 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.chat-input button:hover:not(:disabled)::before {
+  opacity: 0.08;
+}
+
+.chat-input button:hover:not(:disabled) {
+  box-shadow: var(--md-sys-elevation-level2);
+}
+
+.chat-input button:active:not(:disabled)::before {
+  opacity: 0.12;
+}
+
+.chat-input button:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Material Design 3 - Control FAB Group */
+.controls {
+  position: fixed;
+  bottom: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+  z-index: 60;
+  background: var(--md-sys-color-surface-container-high);
+  padding: 8px;
+  border-radius: 100px;
+  box-shadow: var(--md-sys-elevation-level3);
+}
+
+.controls button {
+  min-width: 48px;
+  min-height: 48px;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  color: var(--md-sys-color-primary);
+  font-size: 20px;
+  cursor: pointer;
+  transition: all 200ms cubic-bezier(0.2, 0, 0, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* State layer */
+.controls button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--md-sys-color-primary);
+  opacity: 0;
+  border-radius: 50%;
+  transition: opacity 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.controls button:hover:not(:disabled)::before {
+  opacity: 0.08;
+}
+
+.controls button:active:not(:disabled)::before {
+  opacity: 0.12;
+}
+
+.controls button:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+.controls button:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+  color: var(--md-sys-color-on-surface);
+}
+
+/* Material Design 3 - Speed Control FAB */
+.speed-control {
+  position: fixed;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Material Design 3 - Large FAB */
+.speed-toggle {
+  width: 56px;
+  height: 56px;
+  background: var(--md-sys-color-primary-container);
+  border: none;
+  border-radius: 16px;
+  color: var(--md-sys-color-on-primary-container);
+  font-size: 24px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--md-sys-elevation-level3);
+  transition: all 200ms cubic-bezier(0.2, 0, 0, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+/* State layer */
+.speed-toggle::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--md-sys-color-on-primary-container);
+  opacity: 0;
+  border-radius: 16px;
+  transition: opacity 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.speed-toggle:hover::before {
+  opacity: 0.08;
+}
+
+.speed-toggle:hover {
+  box-shadow: var(--md-sys-elevation-level4);
+}
+
+.speed-toggle:active::before {
+  opacity: 0.12;
+}
+
+.speed-toggle:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+.speed-icon {
+  display: block;
+  line-height: 1;
+}
+
+/* Material Design 3 - Speed Slider Card */
+.speed-slider-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  background: var(--md-sys-color-surface-container-high);
+  padding: 20px 16px;
+  border-radius: 16px;
+  box-shadow: var(--md-sys-elevation-level3);
+  animation: slideIn 300ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Material Motion */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8) translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Material Design 3 - Slider */
+.speed-slider-container input[type="range"] {
+  -webkit-appearance: slider-vertical;
+  writing-mode: bt-lr;
+  width: 4px;
+  height: 200px;
+  background: var(--md-sys-color-surface-container-highest);
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+
+.speed-slider-container input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  background: var(--md-sys-color-primary);
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: var(--md-sys-elevation-level1);
+  transition: all 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.speed-slider-container input[type="range"]::-webkit-slider-thumb:hover {
+  box-shadow: var(--md-sys-elevation-level2);
+}
+
+.speed-label {
+  font-size: var(--md-sys-typescale-label-medium-size);
+  color: var(--md-sys-color-on-surface);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  font-family: 'Roboto', sans-serif;
+}
+
+/* Material Design 3 - Assist Chip (Progress Indicator) */
+.progress-indicator {
+  position: fixed;
+  bottom: 160px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: var(--md-sys-typescale-label-small-size);
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: 'Roboto Mono', 'Courier New', monospace;
+  background: var(--md-sys-color-surface-container-high);
+  padding: 6px 16px;
+  height: 32px;
+  border-radius: 8px;
+  box-shadow: var(--md-sys-elevation-level1);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  letter-spacing: 0.5px;
+}
+
+/* Material Design 3 - History Mode */
+.history-container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--md-sys-color-surface);
+}
+
+.history-header {
+  padding: 16px 24px;
+  background: var(--md-sys-color-surface-container);
+  box-shadow: var(--md-sys-elevation-level1);
+}
+
+.history-header h2 {
+  margin: 0;
+  font-size: var(--md-sys-typescale-title-large-size);
+  font-weight: 400;
+  color: var(--md-sys-color-on-surface);
+  letter-spacing: 0;
+}
+
+/* Material Design 3 - Message List */
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  scroll-behavior: smooth;
+}
+
+/* Material Design 3 - Message Cards */
+.message-bubble {
+  max-width: 80%;
+  padding: 12px 16px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  font-size: var(--md-sys-typescale-body-medium-size);
+  line-height: 20px;
+  box-shadow: var(--md-sys-elevation-level1);
+  animation: messageIn 300ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+@keyframes messageIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.message-bubble.user {
+  margin-left: auto;
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  border-radius: 12px 12px 4px 12px;
+}
+
+.message-bubble.assistant {
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  border-radius: 12px 12px 12px 4px;
+}
+
+.message-content {
+  margin-bottom: 4px;
+  word-wrap: break-word;
+}
+
+.message-meta {
+  font-size: var(--md-sys-typescale-label-small-size);
+  color: var(--md-sys-color-on-surface-variant);
+  opacity: 0.7;
+}
+
+/* Material Design 3 - Responsive Design */
+@media (max-width: 768px) {
+  header {
+    padding: 8px 12px;
+    min-height: 56px;
+  }
+
+  .mode-toggle button {
+    padding: 0 16px;
+    font-size: var(--md-sys-typescale-label-medium-size);
+  }
+
+  .chat-input {
+    padding: 8px 12px;
+    gap: 8px;
+  }
+
+  .controls {
+    bottom: 80px;
+    gap: 8px;
+    padding: 4px;
+  }
+
+  .controls button {
+    min-width: 40px;
+    min-height: 40px;
+  }
+
+  .speed-control {
+    right: 8px;
+  }
+
+  .message-bubble {
+    max-width: 90%;
+  }
+}
+
+/* Material Design 3 - Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .mode-toggle {
+    border-width: 2px;
+  }
+
+  .chat-input input {
+    border-bottom-width: 2px;
+  }
+
+  .controls,
+  .speed-toggle,
+  .message-bubble {
+    box-shadow: var(--md-sys-elevation-level5);
+  }
+}
+
+/* Focus visible for better keyboard navigation */
+*:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Material Design 3 - Loading State */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.loading {
+  animation: pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
